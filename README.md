@@ -1,6 +1,8 @@
-# ForeTune
+# Rust Wasm Vue!
 
 This is a simple example of using Rust and WebAssembly with Vue.js.
+
+[Live Demo](https://github.com/fiakkasa/rust-wasm-vue/src)
 
 ## Installation
 
