@@ -1,0 +1,12 @@
+{
+    "port": 5300,
+    "server": {
+        "baseDir": "src"
+    },
+    "files": [
+        "./src/**/*.{html,css,js}",
+        "./src/*.{html,css,js}"
+    ],
+    "open": true,
+    "notify": true
+}

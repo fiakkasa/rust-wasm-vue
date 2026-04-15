@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en-US">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Rust-Y Greeting</title>
+  <link href="style/bootstrap/bootstrap.min.css" rel="stylesheet" />
+  <link href="style/fontawesome/css/fontawesome.min.css" rel="stylesheet" />
+  <link href="style/fontawesome/css/solid.min.css" rel="stylesheet" />
+  <link href="style/common.css" rel="stylesheet" />
+  <link rel="icon" type="image/png" href="favicon.png" />
+</head>
+
+<body data-bs-theme="light">
+  <script src="libs/vue.global.prod.min.js"></script>
+  <div id="app"></div>
+  <script type="module">
+    import init, { random_quote } from "./pkg/rust_wasm.js";
+
+    const app = Vue.createApp({
+      template: `
+        <div class="container p-4">
+          <h1 class="mb-2">Rust + WebAssembly + Vue.js</h1>
+          <div class="lead mb-2">This is a simple example of using Rust and WebAssembly with Vue.js.</div>
+          <div class="d-flex align-items-center justify-content-start flex-wrap mb-2">
+            <button class="btn btn-primary flex-shrink-0 me-2" @click="greet">Get a Rust-Y Greeting!</button>
+            <div class="lead" v-text="message"></div>
+          </div>
+          <small class="text-muted" v-if="interactionCount >= 2 && interactionCount % 3 === 0">
+            Check the console as well!
+          </small>
+        </div>
+        `,
+      data() {
+        return {
+          message: "",
+          interactionCount: 0
+        };
+      },
+      async beforeMount() {
+        try {
+          await init();
+        } catch (error) {
+          this.message = "Failed to load WebAssembly module.";
+          console.error("Error initializing WebAssembly:", error);
+        }
+      },
+      methods: {
+        greet() {
+          try {
+            this.message = random_quote();
+          } catch (error) {
+            this.message = "Error calling WebAssembly function.";
+            console.error("Error calling random_quote:", error);
+          }
+          this.interactionCount++;
+        }
+      }
+    });
+    app.mount("#app");
+  </script>
+</body>
+
+</html>
