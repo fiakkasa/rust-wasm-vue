@@ -4,7 +4,7 @@
   "description": "Rust, WebAssembly, and Vue!",
   "scripts": {
     "compile": "wasm-pack build --target web --out-dir src/pkg && rm src/pkg/.gitignore",
-    "start": "npx --no-install lite-server"
+    "start": "npx lite-server"
   },
   "repository": {
     "type": "git",
